@@ -22,6 +22,8 @@ PYTHONPATH=src python3 -m cartcharge status
 
 `bootstrap` 把随附数据写入空台账。`borrow-cart --input 文件` 读取一条 JSON 查询，`import`、`publish`、`rollback`、`signal` 接受同样的输入方式。`--input -` 从标准输入读取。请求结构见 [接口与数据说明](docs/SPEC.md)。
 
+需要连续翻找替补小车时，在同一借车请求中带 `"continuation": true`（或首页给 `page`/`seen`），响应的 `cursor` 指向下一页；后续页把 `cursor` 原样回传并使用新的 `request` 键，也可使用 `continue-cart --input 文件` 或 `POST /api/borrow-cart/continue`。续查每页实时重算榜单并按台账去重，已交车位不重复、掉电/停用车辆即时剔除、新合规车及时可见，详见 [docs/DEPTH.md](docs/DEPTH.md) 的 M8 与 [docs/SPEC.md](docs/SPEC.md) 的「续查分页」。
+
 ## 启动服务
 
 ```bash

@@ -38,5 +38,15 @@ CREATE TABLE IF NOT EXISTS served_requests (
     response TEXT NOT NULL,
     PRIMARY KEY(owner, request_id)
 );
-PRAGMA user_version=1;
+CREATE TABLE IF NOT EXISTS continuation_sessions (
+    session_id TEXT PRIMARY KEY,
+    owner TEXT NOT NULL,
+    requirement_stamp TEXT NOT NULL,
+    envelope TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS continuation_sessions_owner
+    ON continuation_sessions(owner, updated_at);
+PRAGMA user_version=2;
 COMMIT;

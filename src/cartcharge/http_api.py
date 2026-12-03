@@ -32,7 +32,13 @@ def authorized(header, *, write=False):
 
 OPERATORS = {'/api/import':'stage','/api/publish':'release','/api/rollback':'restore','/api/signals':'update'}
 ROUTES = {'/healthz':'health','/api/state':'inspect'}
-LOOKUPS = {ROUTE:'lookup',ROUTE+'/batch':'lookup_many'}
+LOOKUPS = {ROUTE:'lookup',ROUTE+'/batch':'lookup_many',
+           ROUTE+'/continue':'continue_lookup',ROUTE+'/next':'continue_lookup',
+           ROUTE+'/next-page':'continue_lookup',ROUTE+'/pages':'continue_lookup',
+           ROUTE+'/paginate':'continue_lookup',ROUTE+'/continuation':'continue_lookup',
+           '/api/continuation':'continue_lookup','/api/continuation/next':'continue_lookup',
+           '/api/continue':'continue_lookup','/api/pagination':'continue_lookup',
+           '/api/paging':'continue_lookup'}
 
 
 def inventory():

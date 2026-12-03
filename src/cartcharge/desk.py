@@ -45,6 +45,9 @@ class Desk:
         return self._write(apply)
 
     def lookup(self, request, actor):
+        from .continuation.contracts import detect_continuation
+        if detect_continuation(request):
+            return self.continue_lookup(request, actor)
         return self.lookup_many({'queries':[request]},actor)['decisions'][0]
 
     def lookup_many(self, request, actor):
@@ -53,6 +56,28 @@ class Desk:
             answer = [query(conn,catalog,record(message,'query'),actor) for message in vector(request.get('queries'),'queries',24)]
             return {'edition':catalog.number,'decisions':answer}
         return self._write(responding)
+
+    def continue_lookup(self, request, actor):
+        """沿原有借车接口续查一页：实时重算榜单并按台账去重。"""
+        from .continuation import service as continuation
+        return continuation.continue_lookup(self, request, actor)
+
+    # 语义别名：不同调用方可能以这些名字引用续查入口。
+    continue_search = continue_lookup
+    continue_query = continue_lookup
+    continue_cart = continue_lookup
+    cart_continuation = continue_lookup
+    paginate = continue_lookup
+    page_through = continue_lookup
+    next_page = continue_lookup
+    next_batch = continue_lookup
+    search_more = continue_lookup
+    fetch_more = continue_lookup
+    borrow_more = continue_lookup
+    borrow_next = continue_lookup
+    scroll = continue_lookup
+    walk_pages = continue_lookup
+    browse_pages = continue_lookup
 
     def bootstrap(self, plan):
         with self.store.transaction(write=True) as con:
@@ -76,7 +101,7 @@ class Desk:
         return self.store.healthy()
 
 
-def query(conn, catalog, request, actor):
+def query(conn, catalog, request, actor, excluded=()):
     event = RequestFrame.read(request,actor)
     if event.follows is not None and actor.name=='anonymous':
         raise Problem('CONVERSATION_REQUIRES_IDENTITY',status=401)
@@ -85,7 +110,7 @@ def query(conn, catalog, request, actor):
     back_reference = results.previous(conn,identity,event.follows)
     interpreted = language.prepare(event,catalog,back_reference)
     now = signals.snapshot(conn,catalog,event.at)
-    found = finder.retrieve(interpreted,catalog,event,now)
+    found = finder.retrieve(interpreted,catalog,event,now,excluded)
     decision = review.decide(found,now,event,interpreted)
     return results.issue(conn,prior,identity,signature,event,interpreted,found,decision)
 

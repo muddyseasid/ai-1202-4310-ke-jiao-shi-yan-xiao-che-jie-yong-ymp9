@@ -10,11 +10,12 @@ def _index(edition_stamp, corpus_stamp):
     return Postings(decode(corpus_stamp))
 
 
-def retrieve(intent, edition, frame, live):
+def retrieve(intent, edition, frame, live, excluded=()):
     if (intent.edition, intent.stamp) != (edition.number, edition.stamp) or live.edition != edition.number:
         raise Problem('RETRIEVAL_VERSION_CHANGED', status=409)
+    skipped = frozenset(excluded)
     rows = [row for name, row in sorted(edition.rows.items())
-            if visible_listing(row, frame.actor, frame.at, live.states.get(name))]
+            if name not in skipped and visible_listing(row, frame.actor, frame.at, live.states.get(name))]
     if not intent.positive or not rows:
         return Retrieval(edition.number, edition.stamp, (), len(rows), {'lexical': 0, 'proximity': 0, 'domain': 0})
     postings = _index(edition.stamp, stable(rows))

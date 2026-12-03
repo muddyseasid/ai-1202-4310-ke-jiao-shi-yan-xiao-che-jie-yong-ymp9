@@ -32,6 +32,22 @@
 
 查询也接受 ` 接口=值`，可直接提供 `connector`。同一字段在两处给值时必须一致。
 
+## 续查分页
+
+课务员沿 `POST /api/borrow-cart` 连续翻找替补实验小车时，`limit` 即本页车位清单上限（1 至 20）。首页请求可带 `"continuation": true` 开启续查；响应在普通回执字段之外给出：
+
+| 字段 | 含义 |
+|---|---|
+| `page` / `page_number` | 本页序号，从 1 开始 |
+| `page_size` | 本页容量，等于本次 `limit` |
+| `rows` | 仅本页可交付车位，结构与普通查询一致 |
+| `has_more` / `exhausted` | 当前重算榜单是否还有未交合规车 |
+| `cursor` / `next_cursor` | 下一页不透明游标；末页为 `null` |
+| `session_id` | 续查台账编号，亦见于 `continuation.session_id` |
+| `continuation.delivered_keys` | 同一需求累计已交的车位编号（含本页） |
+
+后续页使用新的 `request` 幂等键并回传上一页 `cursor`（`page_token`、`next_cursor`、`continuation_token` 等字段名等价；也可调用 `POST /api/borrow-cart/continue` 或 `POST /api/continuation`）。游标只编码会话与已交页数，不冻结榜单：每一页都重新读取当前发布版词典/目录、请求时刻特征观测与授权，重新执行稀有词召回、秩融合与业务裁决；台账中的已交车位在召回前排除，因此跨页绝不重复，而中途掉电越界、停用、撤回的旧排位立即失效，刚充满、新发布或解除检修的合规车会进入下一页。同一页请求键或同一游标重试时回放原页，不重复登记。游标按身份与需求指纹（`query`、`facts`、`follows`）绑定；跨身份使用返回 `CONTINUATION_NOT_FOUND`，需求内容变化返回 `CONTINUATION_REQUIREMENT_CHANGED`，游标链失配返回 `CONTINUATION_CURSOR_STALE`，损坏游标返回 `INVALID_CURSOR`。调用方也可在首页用 `seen`/`seen_keys` 直接上报前页已交编号。
+
 ## 写入和发布
 
 | 路由 | 关键字段 | 处理 |

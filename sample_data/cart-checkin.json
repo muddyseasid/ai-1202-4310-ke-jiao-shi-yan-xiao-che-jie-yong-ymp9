@@ -1,0 +1,359 @@
+{
+  "after": [
+    {
+      "at": 1796176830,
+      "data": {
+        "charge_fraction": 0.98,
+        "epoch": 1,
+        "schema": "battery-v2"
+      },
+      "event": "service-change",
+      "kind": "reading",
+      "revision": 1,
+      "target": "desk-a"
+    }
+  ],
+  "aliases": [
+    {
+      "priority": 5,
+      "target": "科教 小车",
+      "term": "小跑车"
+    }
+  ],
+  "aliases_next": [
+    {
+      "priority": 7,
+      "target": "科教 小车 复核",
+      "term": "小跑车"
+    }
+  ],
+  "at": 1796176800,
+  "before": [],
+  "delta": {
+    "batch": "approved-correction",
+    "rows": [
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "科教小车采用磁吸触点，短课电量按当前标定表换算。",
+        "closes": 1796205600,
+        "fields": {
+          "battery_epoch": 2,
+          "capacity_wh": 100.0,
+          "connector": "mag",
+          "cycles": 10,
+          "guaranteed_km": 1.5,
+          "nominal_percent": 73.0,
+          "wh_km": 13.0
+        },
+        "group": "north",
+        "key": "desk-a",
+        "label": "赤色磁轨车复核",
+        "market": "classroom",
+        "opens": 1796173200,
+        "revision": 2,
+        "tags": [
+          "科教",
+          "小车",
+          "复核"
+        ]
+      },
+      {
+        "key": "archived-proof",
+        "revision": 2,
+        "withdraw": true
+      }
+    ]
+  },
+  "expect": {
+    "baseline": "RANGE_ESTIMATED"
+  },
+  "feed": {
+    "batch": "initial-shipment",
+    "rows": [
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "科教小车采用磁吸触点，短课电量按当前标定表换算。",
+        "closes": 1796205600,
+        "fields": {
+          "battery_epoch": 2,
+          "capacity_wh": 100.0,
+          "connector": "mag",
+          "cycles": 10,
+          "guaranteed_km": 1.5,
+          "nominal_percent": 73.0,
+          "wh_km": 13.0
+        },
+        "group": "north",
+        "key": "desk-a",
+        "label": "赤色磁轨车",
+        "market": "classroom",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "科教",
+          "小车"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "科教小车备用长轴架，手柄箱的铭牌建议短程使用。",
+        "closes": 1796205600,
+        "fields": {
+          "battery_epoch": 2,
+          "capacity_wh": 88.0,
+          "connector": "mag",
+          "cycles": 45,
+          "guaranteed_km": 2.4,
+          "nominal_percent": 37.0,
+          "wh_km": 15.0
+        },
+        "group": "south",
+        "key": "desk-b",
+        "label": "长轴推车",
+        "market": "classroom",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "科教",
+          "小车"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "科教小车采用磁吸触点，短课电量按当前标定表换算。",
+        "closes": 1796205600,
+        "fields": {
+          "battery_epoch": 2,
+          "capacity_wh": 100.0,
+          "connector": "mag",
+          "cycles": 10,
+          "guaranteed_km": 1.5,
+          "nominal_percent": 73.0,
+          "wh_km": 13.0
+        },
+        "group": "scheduled",
+        "key": "early-proof",
+        "label": "赤色磁轨车待生效",
+        "market": "classroom",
+        "opens": 1796188800,
+        "revision": 1,
+        "tags": [
+          "科教",
+          "小车"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "科教小车备用长轴架，手柄箱的铭牌建议短程使用。",
+        "closes": 1796176740,
+        "fields": {
+          "battery_epoch": 2,
+          "capacity_wh": 88.0,
+          "connector": "mag",
+          "cycles": 45,
+          "guaranteed_km": 2.4,
+          "nominal_percent": 37.0,
+          "wh_km": 15.0
+        },
+        "group": "archived",
+        "key": "archived-proof",
+        "label": "长轴推车旧档",
+        "market": "classroom",
+        "opens": 1796167800,
+        "revision": 1,
+        "tags": [
+          "科教",
+          "小车"
+        ]
+      },
+      {
+        "audience": [
+          "reviewer"
+        ],
+        "body": "科教小车采用磁吸触点，短课电量按当前标定表换算。",
+        "closes": 1796205600,
+        "fields": {
+          "battery_epoch": 2,
+          "capacity_wh": 100.0,
+          "connector": "mag",
+          "cycles": 10,
+          "guaranteed_km": 1.5,
+          "nominal_percent": 73.0,
+          "wh_km": 13.0
+        },
+        "group": "review",
+        "key": "restricted-proof",
+        "label": "复核留存件",
+        "market": "classroom",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "科教",
+          "小车"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "文号互查与回执底稿",
+        "closes": 1796205600,
+        "fields": {
+          "battery_epoch": 2,
+          "capacity_wh": 88.0,
+          "connector": "mag",
+          "cycles": 45,
+          "guaranteed_km": 2.4,
+          "nominal_percent": 37.0,
+          "wh_km": 15.0
+        },
+        "group": "records",
+        "key": "work-notice",
+        "label": "归档索引移交登记",
+        "market": "classroom",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "register-bridge"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "科教小车采用磁吸触点，短课电量按当前标定表换算。",
+        "closes": 1796205600,
+        "fields": {
+          "battery_epoch": 2,
+          "capacity_wh": 100.0,
+          "connector": "mag",
+          "cycles": 10,
+          "guaranteed_km": 1.5,
+          "nominal_percent": 73.0,
+          "wh_km": 13.0
+        },
+        "group": "north",
+        "key": "invalid-fields",
+        "label": "",
+        "market": "classroom",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "科教",
+          "小车"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "科教小车采用磁吸触点，短课电量按当前标定表换算。",
+        "closes": 1796205600,
+        "fields": {
+          "battery_epoch": 2,
+          "capacity_wh": 100.0,
+          "connector": "mag",
+          "cycles": 10,
+          "guaranteed_km": 1.5,
+          "nominal_percent": 73.0,
+          "wh_km": 13.0
+        },
+        "group": "north",
+        "key": "branch-external",
+        "label": "赤色磁轨车",
+        "market": "other-branch",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "科教",
+          "小车"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "科教小车采用磁吸触点，短课电量按当前标定表换算。",
+        "closes": 1796205600,
+        "fields": {
+          "battery_epoch": 2,
+          "capacity_wh": 100.0,
+          "connector": "mag",
+          "cycles": 10,
+          "guaranteed_km": 1.5,
+          "nominal_percent": 73.0,
+          "wh_km": 13.0
+        },
+        "group": "north",
+        "key": "contested-source",
+        "label": "赤色磁轨车",
+        "market": "classroom",
+        "opens": 1796173200,
+        "revision": 5,
+        "tags": [
+          "科教",
+          "小车"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "科教小车采用磁吸触点，短课电量按当前标定表换算。",
+        "closes": 1796205600,
+        "fields": {
+          "battery_epoch": 2,
+          "capacity_wh": 100.0,
+          "connector": "mag",
+          "cycles": 10,
+          "guaranteed_km": 1.5,
+          "nominal_percent": 73.0,
+          "wh_km": 13.0
+        },
+        "group": "north",
+        "key": "contested-source",
+        "label": "冲突来源",
+        "market": "classroom",
+        "opens": 1796173200,
+        "revision": 5,
+        "tags": [
+          "科教",
+          "小车"
+        ]
+      }
+    ]
+  },
+  "normal": {
+    "at": 1796176800,
+    "facts": {
+      "allow_floor": true,
+      "connector": "mag",
+      "distance_km": 2.0,
+      "max_age": 240,
+      "reserve_percent": 12.0
+    },
+    "limit": 6,
+    "query": "找 小跑车",
+    "request": "replay-normal"
+  }
+}

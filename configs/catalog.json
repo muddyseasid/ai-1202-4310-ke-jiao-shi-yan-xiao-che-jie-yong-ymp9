@@ -1,0 +1,39 @@
+{
+  "fields": {
+    "battery_epoch": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "capacity_wh": {
+      "kind": "real",
+      "max": 1000000,
+      "min": 0
+    },
+    "connector": {
+      "kind": "text"
+    },
+    "cycles": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "guaranteed_km": {
+      "kind": "real",
+      "max": 1000000,
+      "min": 0
+    },
+    "nominal_percent": {
+      "kind": "real",
+      "max": 1000000,
+      "min": 0
+    },
+    "wh_km": {
+      "kind": "real",
+      "max": 1000000,
+      "min": 0
+    }
+  },
+  "market": "classroom",
+  "title": "科教实验小车借用"
+}

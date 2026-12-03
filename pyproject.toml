@@ -1,0 +1,10 @@
+[project]
+name = "cartcharge"
+version = "0.1.0"
+description = "科教实验小车借用"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
